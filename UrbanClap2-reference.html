@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>UrbanClap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f6fb;--card:#fff;--ink:#12263f;--mute:#566b82;--line:#d3e0ec;--br:#1f5f9f;--on:#fff;--soft:#e2edf8;--ok:#147a47;--bad:#b3261e;--wn:#8a5200;--yl:#f2b134;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1624;--card:#132235;--ink:#e8f0f8;--mute:#93a7bd;--line:#26405b;--br:#6aa9e6;--on:#0c1624;--soft:#183049;--ok:#4cc38a;--bad:#ff8a80;--wn:#f0b45a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1624;--card:#132235;--ink:#e8f0f8;--mute:#93a7bd;--line:#26405b;--br:#6aa9e6;--on:#0c1624;--soft:#183049;--ok:#4cc38a;--bad:#ff8a80;--wn:#f0b45a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.15;margin:0 0 .5rem}h3{font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--br);color:var(--on);border:0;border-radius:8px;padding:.6rem 1rem;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}.btn.bad{background:var(--bad);color:#fff}.btn.sm{padding:.3rem .75rem;font-size:.9rem}
+:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+label{display:block;font-weight:500;font-size:.9rem;margin:.75rem 0 .2rem}
+.auth{display:grid;grid-template-columns:1.1fr 1fr;min-height:100%}
+.hero{background:#12263f;color:#fff;padding:2.5rem}.hero .logo{font-size:2.6rem}.hero p{color:#b9cce0;max-width:34ch}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-top:1.5rem}
+.tl div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.8rem}
+.tl i,.tile i{font-style:normal;font-size:1.4rem;display:block;color:var(--yl)}
+.panel{padding:2.5rem;max-width:480px;width:100%;margin:auto}
+.tabs{display:flex;gap:.3rem;background:var(--soft);padding:.25rem;border-radius:10px;margin-bottom:1.2rem}
+.tabs button,.nav button{flex:1;border:0;background:none;padding:.45rem .8rem;border-radius:8px;cursor:pointer;font-weight:500;white-space:nowrap}
+.tabs .on,.nav .on{background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--br);font-weight:600}
+.m{color:var(--mute);font-size:.92rem;margin:.2rem 0}.demo{font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:.8rem;margin-top:1.2rem}
+.top{display:flex;gap:1rem;align-items:center;padding:.6rem 1rem;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{font-size:1.3rem;margin:0;white-space:nowrap}.nav{display:flex;gap:.2rem;overflow-x:auto;flex:1}.who{font-size:.85rem;color:var(--mute);white-space:nowrap}
+main{max-width:1000px;margin:auto;padding:1.2rem 1rem 3rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-bottom:1rem}
+.tile{text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:.8rem;cursor:pointer}.tile.on{outline:2px solid var(--br)}.tile small{display:block;color:var(--mute)}
+.bar{display:flex;gap:.6rem;margin-bottom:1rem}.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}.grid .card{margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.chip{display:inline-block;padding:.05rem .6rem;border-radius:99px;background:var(--soft);font-size:.8rem;font-weight:600}
+.c-Completed,.c-Accepted,.c-approved{color:var(--ok)}.c-Rejected,.c-Cancelled,.c-rejected,.c-suspended{color:var(--bad)}.c-Pending,.c-pending{color:var(--wn)}.c-Inprogress{color:var(--br)}
+.empty{color:var(--mute);padding:1rem 0}.note{background:var(--soft);border-left:4px solid var(--yl);padding:.7rem 1rem;border-radius:8px;margin-bottom:1rem}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:top}th{background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem}.stat b{font-size:1.8rem;display:block;font-family:'Bricolage Grotesque',sans-serif}.stat span{color:var(--mute);font-size:.9rem}
+.slots{display:flex;gap:.5rem;flex-wrap:wrap}.slot{margin:0}.slot input{position:absolute;opacity:0;width:auto}.slot span{display:block;padding:.4rem .8rem;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.slot input:checked+span{background:var(--br);color:var(--on)}.slot input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}.slot input:focus-visible+span{outline:3px solid var(--yl)}
+.pay label{display:flex;gap:.5rem;align-items:center;font-weight:400}.pay input{width:auto}
+.ov{position:fixed;inset:0;background:rgba(8,18,30,.6);display:grid;place-items:center;padding:1rem;z-index:20}.dlg{background:var(--card);border-radius:14px;padding:1.4rem;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;z-index:30;max-width:90%}#toast.bad{background:var(--bad);color:#fff}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.who{display:none}.hero,.panel{padding:1.5rem}}
+@media(prefers-reduced-motion:no-preference){.dlg{animation:up .18s ease-out}@keyframes up{from{transform:translateY(12px);opacity:0}}}
+</style></head><body><div id="app"></div><div id="modal"></div><div id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'Rp '+(+n).toLocaleString('id-ID'),HRS=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00'],S4=['09:00','11:00','14:00','16:00'];
+function seed(){const P=(id,name,email,st,bio)=>({id,role:'provider',name,email,phone:'0812 3333 4444',pass:'provider123',status:st,bio,slots:S4});
+return{users:[{id:'a1',role:'admin',name:'Demo Admin',email:'admin@urbanclap.app',pass:'admin123',status:'active'},
+{id:'c1',role:'customer',name:'Demo Customer',email:'customer@urbanclap.app',phone:'0812 1111 2222',pass:'user123',status:'active'},
+P('p1','Budi Santoso','provider@urbanclap.app','approved','Electrician and cleaner with 8 years in Surabaya.'),
+P('p2','Sari Wulandari','sari@urbanclap.app','approved','Pest control, massage and grooming at your home.'),
+P('p3','Rina Wijaya','rina@urbanclap.app','pending','AC technician waiting for verification.')],
+cats:[{id:'cl',name:'Home cleaning',ic:'⌂',d:'Regular and deep cleaning'},{id:'el',name:'Electrical work',ic:'⚡',d:'Repairs and installations'},{id:'ac',name:'AC servicing',ic:'❄',d:'Maintenance and repair'},{id:'pe',name:'Pest control',ic:'✳',d:'Home pest treatment'},{id:'ma',name:'Home massage',ic:'✦',d:'At-home wellness'},{id:'ha',name:'Haircut & spa',ic:'✂',d:'Beauty and grooming'}],
+services:[{id:'s1',prov:'p1',cat:'cl',name:'Deep home cleaning',price:350000,d:'Full-house cleaning, 4 hours, supplies included.'},{id:'s2',prov:'p1',cat:'el',name:'Wiring repair',price:180000,d:'Fault finding and repair, parts quoted on site.'},{id:'s3',prov:'p1',cat:'ac',name:'AC cleaning, per unit',price:120000,d:'Indoor unit wash and filter cleaning.'},{id:'s4',prov:'p2',cat:'pe',name:'Home pest treatment',price:300000,d:'Treatment for ants, cockroaches and termites.'},{id:'s5',prov:'p2',cat:'ma',name:'60-minute home massage',price:200000,d:'Relaxing full-body massage at home.'},{id:'s6',prov:'p2',cat:'ha',name:'Haircut at home',price:90000,d:'Haircut and grooming, tools provided.'}],bookings:[],complaints:[]}}
+let DB,S={user:null,tab:'',mode:'login',role:'customer',cat:'',q:'',sort:'',m:null};
+try{DB=JSON.parse(localStorage.getItem('uc_db'))}catch(e){}DB=DB||seed();
+const save=()=>{try{localStorage.setItem('uc_db',JSON.stringify(DB))}catch(e){}};
+const U=id=>DB.users.find(u=>u.id==id),SV=id=>DB.services.find(s=>s.id==id),B=id=>DB.bookings.find(b=>b.id==id),CT=id=>DB.cats.find(c=>c.id==id)?.name||'Other';
+const upd=(id,p)=>{Object.assign(B(id),p);save()};
+const rate=pid=>{const r=DB.bookings.filter(b=>b.prov==pid&&b.rating&&!b.hidden);return r.length?(r.reduce((a,b)=>a+b.rating,0)/r.length).toFixed(1):''};
+const btn=(a,v,t,c='',x='')=>`<button class="btn sm ${c}" data-a="${a}" data-v="${v}" ${x}>${t}</button>`;
+const chip=s=>`<span class="chip c-${s.replace(' ','')}">${s}</span>`;
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="empty">Nothing here yet.</td></tr>`}</table></div>`;
+const fld=(n,l,t='text',x='')=>`<label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" ${x}>`;
+let tt;const toast=(t,bad)=>{const e=$('#toast');e.textContent=t;e.className=bad?'bad':'';e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)};
+const NAV={customer:[['home','Browse services'],['bk','My bookings']],provider:[['req','Requests'],['svc','My services'],['pro','Profile and hours']],admin:[['ov','Overview'],['pv','Providers'],['us','Customers'],['ct','Categories'],['bo','Bookings'],['cp','Complaints and reviews']]};
+function auth(){const r=S.role,reg=S.mode=='reg',D={customer:'customer@urbanclap.app / user123',provider:'provider@urbanclap.app / provider123',admin:'admin@urbanclap.app / admin123'};
+return `<div class="auth"><section class="hero"><h1 class="logo">Urban Clap</h1><p>Home and personal services, booked from one place.</p><div class="tl">${DB.cats.map(c=>`<div><i>${c.ic}</i><b>${esc(c.name)}</b><br><small>${esc(c.d)}</small></div>`).join('')}</div></section>
+<section class="panel"><div class="tabs">${['customer','provider','admin'].map(x=>`<button data-a="role" data-v="${x}" class="${x==r?'on':''}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}</div>
+<h2>${reg?'Create your '+r+' account':'Sign in as '+r}</h2><form data-f="auth">${reg?fld('name','Full name','text','required autocomplete="name"'):''}${fld('email','Email','email','required autocomplete="email"')}${reg&&r!='admin'?fld('phone','Phone number','tel'):''}${fld('pass','Password','password','required')}${reg&&r=='admin'?fld('code','Admin invite code','text','required'):''}
+<div class="acts"><button class="btn">${reg?'Create account':'Sign in'}</button></div></form>
+<p class="m">${reg?'Already registered?':'New to UrbanClap?'} <a href="#" data-a="mode">${reg?'Sign in':'Create an account'}</a></p>
+<p class="demo">Demo data only. ${reg&&r=='admin'?'Invite code: ADMIN-2026.':'Try '+D[r]+'.'}</p></section></div>`}
+function list(){const q=S.q.toLowerCase();let L=DB.services.filter(s=>U(s.prov)?.status=='approved'&&(!S.cat||s.cat==S.cat)&&(s.name+' '+s.d).toLowerCase().includes(q));
+if(S.sort=='lo')L.sort((a,b)=>a.price-b.price);if(S.sort=='hi')L.sort((a,b)=>b.price-a.price);
+return L.map(s=>{const p=U(s.prov),r=rate(p.id);return `<article class="card"><span class="chip">${esc(CT(s.cat))}</span><h3>${esc(s.name)}</h3><p class="m">${esc(s.d)}</p><p class="m">${esc(p.name)}, ${r?'★ '+r:'new provider'}</p><div class="row"><b>${fmt(s.price)}</b>${btn('book',s.id,'View and book')}</div></article>`}).join('')||'<p class="empty">No services match. Clear the category or try another word.</p>'}
+const vHome=()=>`<div class="tiles">${DB.cats.map(k=>`<button class="tile ${S.cat==k.id?'on':''}" data-a="cat" data-v="${k.id}"><i>${k.ic}</i><b>${esc(k.name)}</b><small>${esc(k.d)}</small></button>`).join('')}</div>
+<div class="bar"><input id="q" type="search" placeholder="Search services" aria-label="Search services" value="${esc(S.q)}"><select id="so" aria-label="Sort"><option value="">Sort: featured</option><option value="lo" ${S.sort=='lo'?'selected':''}>Price, low to high</option><option value="hi" ${S.sort=='hi'?'selected':''}>Price, high to low</option></select></div><div class="grid" id="res">${list()}</div>`;
+function bline(b,who){const s=SV(b.svc);return `<p class="m">${esc(who)}, ${b.date} at ${b.slot}, ${fmt(s.price)}, ${b.pay=='Cash'?'cash on service':'online payment'}${b.paid?' (paid, ref '+b.ref+')':''}</p>`}
+const vBk=()=>DB.bookings.filter(b=>b.cust==S.user.id).reverse().map(b=>{const st=b.status,live=st=='Pending'||st=='Accepted';return `<article class="card"><div class="row"><h3>${esc(SV(b.svc).name)}</h3>${chip(st)}</div>${bline(b,U(b.prov).name)}${b.rating?`<p>Your review: ${'★'.repeat(b.rating)} ${esc(b.text)}</p>`:''}
+<div class="acts">${live?btn('resch',b.id,'Reschedule','alt')+btn('cancel',b.id,'Cancel','bad'):''}${st=='Accepted'&&b.pay=='Online'&&!b.paid?btn('pay',b.id,'Pay online now'):''}${st=='Completed'&&!b.rating?btn('rev',b.id,'Rate service'):''}${['Accepted','In progress','Completed'].includes(st)?btn('cmp',b.id,'Report a problem','alt'):''}</div></article>`}).join('')||'<p class="empty">No bookings yet. Browse services and book your first one.</p>';
+function vReq(){const u=S.user,n={pending:'Your profile is waiting for admin verification. Your services appear to customers once approved.',rejected:'Verification was rejected. Update your profile and ask an administrator to review it again.',suspended:'Your account is suspended.'}[u.status];
+const nx={Pending:[['Accepted','Accept'],['Rejected','Decline','bad']],Accepted:[['In progress','Start job']],'In progress':[['Completed','Mark completed']]};
+return (n?`<p class="note">${n}</p>`:'')+(DB.bookings.filter(b=>b.prov==u.id).reverse().map(b=>`<article class="card"><div class="row"><h3>${esc(SV(b.svc).name)}</h3>${chip(b.status)}</div>${bline(b,U(b.cust).name+' ('+(U(b.cust).phone||'no phone')+')')}<div class="acts">${(nx[b.status]||[]).map(([s,t,c])=>btn('st',b.id,t,c,`data-s="${s}"`)).join('')}</div></article>`).join('')||'<p class="empty">No booking requests yet.</p>')}
+const vSvc=()=>`<h2>Add a service</h2><form class="card" data-f="svc"><label for="sc">Category</label><select id="sc" name="cat">${DB.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>${fld('name','Service name','text','required')}${fld('price','Price in rupiah','number','required min="1000" step="1000"')}${fld('d','Short description')}<div class="acts"><button class="btn">Add service</button></div></form>
+<h2>Your services</h2>${tbl(['Service','Category','Price',''],DB.services.filter(s=>s.prov==S.user.id).map(s=>[esc(s.name),esc(CT(s.cat)),fmt(s.price),btn('delsvc',s.id,'Remove','alt')]))}`;
+const vPro=()=>{const u=S.user;return `<h2>Profile and availability</h2><form class="card" data-f="prof">${fld('phone','Phone number','tel',`value="${esc(u.phone||'')}"`)}<label for="f-bio">About you</label><textarea id="f-bio" name="bio" rows="3">${esc(u.bio||'')}</textarea><label>Available time slots</label><div class="slots">${HRS.map(h=>`<label class="slot"><input type="checkbox" name="slots" value="${h}" ${u.slots.includes(h)?'checked':''}><span>${h}</span></label>`).join('')}</div><div class="acts"><button class="btn">Save profile</button></div></form>`};
+function vOv(){const c=r=>DB.users.filter(u=>u.role==r).length,bs=s=>DB.bookings.filter(b=>b.status==s).length;return `<h2>Overview</h2><div class="stats">${[['Customers',c('customer')],['Providers',c('provider')],['Awaiting verification',DB.users.filter(u=>u.status=='pending').length],['Bookings',DB.bookings.length],['Pending requests',bs('Pending')],['Completed',bs('Completed')],['Open complaints',DB.complaints.filter(x=>x.open).length]].map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>`}
+const vPv=()=>`<h2>Provider verification</h2>${tbl(['Provider','Contact','Services','Status','Action'],DB.users.filter(u=>u.role=='provider').map(u=>[`<b>${esc(u.name)}</b><br><span class="m">${esc(u.bio)}</span>`,esc(u.email),DB.services.filter(s=>s.prov==u.id).length,chip(u.status),`<div class="acts">${u.status!='approved'?btn('apv',u.id,'Approve','','data-s="approved"'):btn('apv',u.id,'Suspend','bad','data-s="suspended"')}${u.status=='pending'?btn('apv',u.id,'Reject','alt','data-s="rejected"'):''}</div>`]))}`;
+const vUs=()=>`<h2>Customers</h2>${tbl(['Name','Email','Phone','Status',''],DB.users.filter(u=>u.role=='customer').map(u=>[esc(u.name),esc(u.email),esc(u.phone||''),chip(u.status),btn('usr',u.id,u.status=='active'?'Suspend':'Reactivate','alt')]))}`;
+const vCt=()=>`<h2>Service categories</h2><form class="card" data-f="cat">${fld('name','Category name','text','required')}${fld('d','Short description')}${fld('ic','Symbol','text','maxlength="2" placeholder="✦"')}<div class="acts"><button class="btn">Add category</button></div></form>${tbl(['Category','Description',''],DB.cats.map(c=>[`${c.ic} ${esc(c.name)}`,esc(c.d),btn('delcat',c.id,'Remove','alt')]))}`;
+const vBo=()=>`<h2>All bookings</h2>${tbl(['Service','Customer','Provider','When','Status','Payment'],DB.bookings.map(b=>[esc(SV(b.svc).name),esc(U(b.cust).name),esc(U(b.prov).name),b.date+' '+b.slot,chip(b.status),b.pay+(b.paid?' (paid)':'')]))}`;
+const vCp=()=>`<h2>Complaints</h2>${tbl(['Customer','Booking','Complaint','Status'],DB.complaints.map(x=>[esc(U(x.cust).name),esc(SV(B(x.bk).svc).name),esc(x.text),x.open?btn('res',x.id,'Mark resolved'):'Resolved']))}<h2 style="margin-top:1.5rem">Reviews</h2>${tbl(['Customer','Service','Review','Visibility'],DB.bookings.filter(b=>b.rating).map(b=>[esc(U(b.cust).name),esc(SV(b.svc).name),'★'.repeat(b.rating)+' '+esc(b.text),btn('hide',b.id,b.hidden?'Show':'Hide','alt')]))}`;
+const VIEWS={home:vHome,bk:vBk,req:vReq,svc:vSvc,pro:vPro,ov:vOv,pv:vPv,us:vUs,ct:vCt,bo:vBo,cp:vCp};
+function modal(){const m=S.m,s=m.t=='book'?SV(m.id):null,pv=s?s.prov:m.prov;let h,t;
+if(m.t=='book'||m.t=='resch'){const tk=sl=>DB.bookings.some(x=>x.prov==pv&&x.date==m.d&&x.slot==sl&&x.id!=m.id&&!['Rejected','Cancelled'].includes(x.status));t=s?'Book '+esc(s.name):'Reschedule booking';
+h=`<label for="md">Date</label><input id="md" type="date" min="${today()}" value="${m.d}"><label>Time slot</label>${m.d?`<div class="slots">${U(pv).slots.map(sl=>`<label class="slot"><input type="radio" name="s" value="${sl}" ${m.s==sl?'checked':''} ${tk(sl)?'disabled':''}><span>${sl}${tk(sl)?' (taken)':''}</span></label>`).join('')}</div>`:'<p class="m">Pick a date to see open slots.</p>'}`;
+if(s)h+=`<label>Payment</label><div class="pay"><label><input type="radio" name="pay" value="Cash" ${m.pay=='Cash'?'checked':''}>Cash on service</label><label><input type="radio" name="pay" value="Online" ${m.pay=='Online'?'checked':''}>Pay online after the provider accepts</label></div><p><b>Total ${fmt(s.price)}</b></p>`}
+else if(m.t=='rev'){t='Rate this service';h=`<label for="rt">Rating</label><select id="rt" name="r">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} star${n>1?'s':''}</option>`).join('')}</select><label for="tx">Review</label><textarea id="tx" name="t" rows="3"></textarea>`}
+else{t='Report a problem';h=`<label for="tx">What went wrong?</label><textarea id="tx" name="t" rows="4" required></textarea>`}
+return `<div class="ov"><form class="dlg" data-f="m"><h2>${t}</h2>${h}<div class="acts"><button class="btn">Confirm</button><button type="button" class="btn alt" data-a="x">Close</button></div></form></div>`}
+function render(){const u=S.user;$('#app').innerHTML=u?`<header class="top"><b class="logo">Urban Clap</b><nav class="nav">${NAV[u.role].map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab==k?'on':''}">${l}</button>`).join('')}</nav><span class="who">${esc(u.name)}</span><button class="btn alt sm" data-a="out">Sign out</button></header><main>${VIEWS[S.tab]()}</main>`:auth();$('#modal').innerHTML=u&&S.m?modal():''}
+function login(u){S.user=u;S.tab=NAV[u.role][0][0];S.m=null;render()}
+function act(a,d){const v=d.v;
+if(a=='role')S.role=v;else if(a=='mode')S.mode=S.mode=='reg'?'login':'reg';else if(a=='out')S.user=null;else if(a=='tab')S.tab=v;
+else if(a=='cat')S.cat=S.cat==v?'':v;else if(a=='x')S.m=null;else if(a=='book')S.m={t:'book',id:v,d:'',s:'',pay:'Cash'};
+else if(a=='resch')S.m={t:'resch',id:v,d:'',s:'',prov:B(v).prov};else if(a=='rev'||a=='cmp')S.m={t:a,id:v};
+else if(a=='cancel'){upd(v,{status:'Cancelled'});toast('Booking cancelled.')}
+else if(a=='pay'){upd(v,{paid:true,ref:'TX-'+uid().toUpperCase()});toast('Payment recorded for this booking.')}
+else if(a=='st'){upd(v,{status:d.s});toast('Booking marked '+d.s.toLowerCase()+'.')}
+else if(a=='apv'){U(v).status=d.s;save();toast('Provider '+d.s+'.')}
+else if(a=='usr'){const u=U(v);u.status=u.status=='active'?'suspended':'active';save()}
+else if(a=='delsvc'){DB.services=DB.services.filter(s=>s.id!=v);save()}
+else if(a=='delcat'){if(DB.services.some(s=>s.cat==v))toast('Remove or move the services in this category first.',1);else{DB.cats=DB.cats.filter(c=>c.id!=v);save()}}
+else if(a=='res'){DB.complaints.find(x=>x.id==v).open=false;save()}else if(a=='hide'){upd(v,{hidden:!B(v).hidden})}
+render()}
+function submit(f){const k=f.dataset.f,d=Object.fromEntries(new FormData(f)),u=S.user,r=S.role;
+if(k=='auth'){const em=d.email.trim().toLowerCase();
+if(S.mode=='reg'){if(!d.name.trim()||d.pass.length<6)return toast('Enter your name and a password of at least 6 characters.',1);
+if(DB.users.some(x=>x.email==em))return toast('That email is already registered. Sign in instead.',1);
+if(r=='admin'&&d.code!='ADMIN-2026')return toast('The admin invite code is incorrect.',1);
+const n={id:uid(),role:r,name:d.name.trim(),email:em,phone:d.phone||'',pass:d.pass,status:r=='provider'?'pending':'active',bio:'',slots:S4};DB.users.push(n);save();toast(r=='provider'?'Account created. An administrator will verify your profile.':'Account created.');return login(n)}
+const x=DB.users.find(x=>x.email==em&&x.pass==d.pass&&x.role==r);if(!x)return toast('Email or password is wrong for the '+r+' portal.',1);
+if(x.status=='suspended')return toast('This account is suspended. Contact an administrator.',1);return login(x)}
+if(k=='svc'){DB.services.push({id:uid(),prov:u.id,cat:d.cat,name:d.name.trim(),price:+d.price,d:d.d});toast('Service added.')}
+else if(k=='prof'){u.phone=d.phone;u.bio=d.bio;u.slots=new FormData(f).getAll('slots');toast('Profile saved.')}
+else if(k=='cat'){DB.cats.push({id:uid(),name:d.name.trim(),d:d.d,ic:d.ic||'•'});toast('Category added.')}
+else if(k=='m'){const m=S.m;
+if(m.t=='book'||m.t=='resch'){if(!m.d||m.d<today()||!d.s)return toast('Choose a date and an open time slot.',1);
+if(m.t=='book'){const s=SV(m.id);DB.bookings.push({id:uid(),cust:u.id,prov:s.prov,svc:s.id,date:m.d,slot:d.s,status:'Pending',pay:m.pay,paid:false});toast('Booking requested. The provider will confirm it.')}
+else{upd(m.id,{date:m.d,slot:d.s,status:'Pending'});toast('Booking rescheduled and sent for confirmation.')}}
+else if(m.t=='rev'){upd(m.id,{rating:+d.r,text:d.t});toast('Thanks for your review.')}
+else{DB.complaints.push({id:uid(),bk:m.id,cust:u.id,text:d.t,open:true});toast('Complaint sent to the administrator.')}S.m=null}
+save();render()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t){e.preventDefault();act(t.dataset.a,t.dataset)}});
+document.addEventListener('submit',e=>{e.preventDefault();submit(e.target)});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;$('#res').innerHTML=list()}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id=='so'){S.sort=t.value;$('#res').innerHTML=list()}
+else if(t.id=='md'){S.m.d=t.value;S.m.s='';$('#modal').innerHTML=modal()}
+else if(t.name=='s')S.m.s=t.value;else if(t.name=='pay')S.m.pay=t.value});
+render();
+</script></body></html>
